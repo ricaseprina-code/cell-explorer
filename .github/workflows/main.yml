@@ -20,7 +20,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 17
 
       - name: Prepare web directory
         run: |
@@ -30,18 +30,12 @@ jobs:
       - name: Install Capacitor
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
 
       - name: Configure Capacitor
         run: |
           npx cap init "Cell Explorer" "com.cellexplorer.app" --web-dir www
           npx cap add android
-
-           - name: Fix Kotlin duplicate dependencies
-        working-directory: android
-        run: |
-          find . -name build.gradle -o -name build.gradle.kts
-          sed -i 's/kotlin-stdlib-jdk7:1.6.21/kotlin-stdlib:1.8.22/g' app/build.gradle
 
       - name: Build APK
         working-directory: android
