@@ -37,6 +37,12 @@ jobs:
           npx cap init "Cell Explorer" "com.cellexplorer.app" --web-dir www
           npx cap add android
 
+           - name: Fix Kotlin duplicate dependencies
+        working-directory: android
+        run: |
+          find . -name build.gradle -o -name build.gradle.kts
+          sed -i 's/kotlin-stdlib-jdk7:1.6.21/kotlin-stdlib:1.8.22/g' app/build.gradle
+
       - name: Build APK
         working-directory: android
         run: |
