@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a3a">
+<meta name="description" content="Aplikasi pembelajaran biologi interaktif untuk mempelajari sel dan organelnya.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css"><title>Cell Explorer</title>
+</head>
+<body>
+<header><div class="brand">🧬 CELL EXPLORER</div><span class="tag">BIOLOGY • CLASS XI</span></header>
+<main>
+<section class="hero"><p class="eyebrow">INTERACTIVE LEARNING EXPERIENCE</p><h1>Jelajahi dunia <span>sel</span>.</h1><p>Kenali struktur, fungsi, dan cara kerja organel melalui pengalaman belajar yang interaktif.</p><div class="actions"><button id="start">Mulai belajar</button><button class="secondary" id="install" hidden>Instal aplikasi</button></div></section>
+<section class="stats"><div><b>7</b><small>Materi inti</small></div><div><b>5</b><small>Kuis awal</small></div><div><b>2</b><small>Mode akses</small></div></section>
+<section id="learning"><h2>Jalur eksplorasi</h2><div class="cards" id="cards"></div></section>
+<section class="premium"><div><p class="eyebrow">LEVEL UP YOUR LEARNING</p><h2>Cell Explorer Premium</h2><p>Buka seluruh materi, tantangan, dan aktivitas belajar lanjutan.</p></div><div class="price">Rp15.000<small>/ bulan • harga simulasi</small><button id="premium">Lihat Premium</button></div></section>
+<section id="lesson" class="lesson" hidden><button class="back" id="back">← Kembali</button><p class="eyebrow">MATERI PEMBELAJARAN</p><h2 id="lessonTitle"></h2><p id="lessonBody"></p><div class="note">Tips: catat fungsi utama organel dan hubungkan dengan aktivitas sel.</div></section>
+</main><footer>Cell Explorer • Media pembelajaran biologi interaktif</footer>
+<script src="app.js"></script>
+</body></html>
