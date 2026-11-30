@@ -16,21 +16,27 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install Capacitor
-        run: |
-          npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-
-      - name: Prepare Android
-        run: |
-          npx cap init "Cell Explorer" "com.cellexplorer.app" --web-dir .
-          npx cap add android
-
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
+
+      - name: Prepare web directory
+        run: |
+          mkdir www
+          cp index.html styles.css app.js manifest.webmanifest sw.js www/
+          cp -r icons www/
+
+      - name: Install Capacitor
+        run: |
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+
+      - name: Configure Capacitor
+        run: |
+          npx cap init "Cell Explorer" "com.cellexplorer.app" --web-dir www
+          npx cap add android
 
       - name: Build APK
         working-directory: android
