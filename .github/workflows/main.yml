@@ -26,7 +26,6 @@ jobs:
         run: |
           mkdir www
           cp index.html styles.css app.js manifest.webmanifest sw.js www/
-          cp -r icons www/
 
       - name: Install Capacitor
         run: |
